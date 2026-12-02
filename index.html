@@ -5,287 +5,371 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>APS Data Technologies | Software and AI for public institutions and enterprise</title>
 <meta name="description" content="APS Data Technologies builds operations software for school districts, cities, universities and enterprises. Chicago-based since 2011, with AI and machine learning since 2019.">
-<meta name="theme-color" content="#08121D">
+<meta name="theme-color" content="#05080D">
 <link rel="icon" href="https://www.apsdatatechnologies.com/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <style>
-  /* Colors from the APS logo: cobalt #1B75BB and sky #26A9E0, on a dark blue base */
+  /* Near-black base with a blue undertone; the logo's cobalt and sky are the only accents. */
   :root {
-    --bg: #08121D;
-    --panel: #0D1B2A;
-    --line: #1B2E43;
-    --line-2: #27415C;
-    --text: #E8F1F8;
-    --muted: #9DB2C6;
-    --quiet: #7489A0;
+    --bg: #05080D;
+    --raise: #0A0F16;
+    --raise-2: #0E151F;
+    --line: rgba(255,255,255,.08);
+    --line-2: rgba(255,255,255,.14);
+    --text: #F3F6F9;
+    --muted: #8D99A8;
+    --quiet: #5F6B7A;
     --cobalt: #1B75BB;
     --sky: #26A9E0;
-
-    --font: "Poppins", "Helvetica Neue", Arial, sans-serif;
-    --wrap: 1180px;
-    --gutter: clamp(20px, 4vw, 40px);
-    --ease: cubic-bezier(.2, .7, .2, 1);
+    --ease: cubic-bezier(.16,1,.3,1);
+    --wrap: 1200px;
   }
-
   *, *::before, *::after { box-sizing: border-box; border-radius: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 80px; background: var(--bg); }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.7 var(--font); -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 400 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
   img { display: block; max-width: 100%; height: auto; }
-  p, h1, h2, h3, h4, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, p, dl, dd, ul, ol, figure { margin: 0; padding: 0; }
   ul, ol { list-style: none; }
-  a { color: var(--sky); text-underline-offset: 4px; text-decoration-thickness: 1px; }
-  :focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
   ::selection { background: var(--cobalt); color: #fff; }
-
-  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+  :focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 32px; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .skip:focus { position: fixed; left: 12px; top: 12px; width: auto; height: auto; clip: auto; z-index: 100; background: var(--sky); color: var(--bg); padding: 10px 14px; }
+  .skip:focus { position: fixed; top: 12px; left: 12px; width: auto; height: auto; clip: auto; z-index: 100; background: var(--text); color: var(--bg); padding: 10px 14px; }
   .nowrap { white-space: nowrap; }
 
-  h1 { font-size: clamp(2.5rem, 5.4vw, 4.5rem); line-height: 1.04; font-weight: 600; letter-spacing: -0.035em; }
-  h2 { font-size: clamp(1.9rem, 3.4vw, 2.75rem); line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; }
-  h3 { font-size: 1.3rem; line-height: 1.3; font-weight: 600; letter-spacing: -0.015em; }
-  .lead { font-size: 1.1rem; color: var(--muted); max-width: 54ch; }
-  .label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--sky); margin-bottom: 10px; }
-
-  /* Buttons: square, cobalt */
+  /* Buttons */
   .btn {
-    position: relative; display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px;
-    font: 500 0.95rem/1 var(--font); text-decoration: none; cursor: pointer; border: 1px solid transparent;
-    transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 40px; padding: 0 18px; font-family: inherit; font-weight: 500; font-size: 14px; line-height: 1; letter-spacing: -.005em;
+    border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+    transition: background .2s, border-color .2s, color .2s;
   }
-  .btn-primary { background: var(--cobalt); color: #fff; }
-  .btn-primary:hover { background: var(--sky); color: var(--bg); }
-  .btn-ghost { border-color: var(--line-2); color: var(--text); }
-  .btn-ghost:hover { border-color: var(--sky); color: var(--sky); }
+  .btn-light { background: var(--text); color: #05080D; }
+  .btn-light:hover { background: #fff; }
+  .btn-line { border-color: var(--line-2); color: var(--text); background: rgba(255,255,255,.02); }
+  .btn-line:hover { border-color: rgba(255,255,255,.32); background: rgba(255,255,255,.05); }
+  .btn-sm { height: 34px; padding: 0 14px; font-size: 13.5px; }
+  .btn .chev { width: 10px; height: 10px; transition: transform .25s var(--ease); }
+  .btn:hover .chev { transform: translateX(3px); }
 
   /* Header */
-  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(8,18,29,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-  .site-header .wrap { display: flex; align-items: center; gap: 36px; height: 72px; }
-  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
-  .logo-mark { width: 50px; height: 35px; overflow: hidden; flex: none; }
-  .logo-mark img { width: 50px; max-width: none; }
+  .site-header {
+    position: sticky; top: 0; z-index: 50; height: 64px;
+    border-bottom: 1px solid transparent;
+    transition: background .3s, border-color .3s, backdrop-filter .3s;
+  }
+  .site-header.scrolled { background: rgba(5,8,13,.72); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); border-bottom-color: var(--line); }
+  .site-header .wrap { height: 100%; display: flex; align-items: center; gap: 40px; }
+  .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .logo-mark { width: 34px; height: 24px; overflow: hidden; flex-shrink: 0; }
+  .logo-mark img { width: 34px; height: auto; max-width: none; }
   .wordmark { display: flex; flex-direction: column; line-height: 1; }
-  .wordmark b { font-weight: 600; font-size: 1.15rem; color: var(--sky); }
-  .wordmark span { font-weight: 500; font-size: 0.6rem; letter-spacing: 0.17em; color: #5E9FD3; margin-top: 4px; }
-  .nav { display: flex; gap: 30px; }
-  .nav a { position: relative; color: var(--muted); text-decoration: none; font-size: 0.93rem; padding: 6px 0; transition: color .2s; }
-  .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--sky); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
+  .wordmark b { font-weight: 600; font-size: 13.5px; letter-spacing: .14em; color: var(--text); }
+  .wordmark span { font-weight: 500; font-size: 8.5px; letter-spacing: .3em; color: var(--muted); margin-top: 4px; }
+  .nav { display: flex; gap: 28px; font-size: 14px; color: var(--muted); }
+  .nav a { transition: color .2s; }
   .nav a:hover { color: var(--text); }
-  .nav a:hover::after { transform: scaleX(1); }
-  .site-header .btn { min-height: 40px; padding: 0 18px; font-size: 0.88rem; }
-  .menu-toggle { display: none; background: none; border: 1px solid var(--line-2); color: var(--text); font: 500 0.9rem var(--font); padding: 8px 14px; cursor: pointer; }
+  .header-cta { margin-left: auto; display: flex; gap: 10px; }
+  .menu-toggle { display: none; margin-left: auto; background: none; border: 1px solid var(--line-2); color: var(--text); font-family: inherit; font-weight: 500; font-size: 13px; height: 34px; padding: 0 12px; cursor: pointer; }
 
   /* Hero */
-  .hero { position: relative; overflow: hidden; padding: clamp(64px, 9vw, 112px) 0 clamp(80px, 10vw, 128px); border-bottom: 1px solid var(--line); }
-  .hero::before { content: ""; position: absolute; right: -10%; top: -30%; width: 70vw; height: 70vw; max-width: 900px; max-height: 900px; background: radial-gradient(closest-side, rgba(27,117,187,.22), rgba(27,117,187,0)); pointer-events: none; }
-  .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 5vw, 72px); align-items: center; }
-  .hero h1 { max-width: 13ch; }
-  .hero .lead { margin-top: 24px; }
-  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-  .hero figure { position: relative; }
-  .hero figure img, .hero figcaption { position: relative; z-index: 1; }
-  .hero figure img { border: 1px solid var(--line-2); box-shadow: 0 40px 80px -40px rgba(0,0,0,.8); }
-  .hero figcaption { margin-top: 14px; font-size: 0.85rem; color: var(--quiet); }
-  .traces { position: absolute; z-index: 0; top: 50%; left: 18%; width: 820px; transform: translateY(-54%); pointer-events: none; }
-  .traces path { fill: none; stroke: #173A5C; stroke-width: 6; stroke-linejoin: miter; }
-  .traces rect { fill: var(--sky); }
+  .hero { position: relative; padding: 112px 0 0; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 72px 72px; background-position: center top;
+    -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 30%, transparent 75%);
+            mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 30%, transparent 75%);
+    opacity: .55;
+  }
+  .hero .wrap { position: relative; }
+  .hero h1 {
+    font-weight: 600; font-size: clamp(44px, 7.2vw, 92px); line-height: .98; letter-spacing: -.05em;
+    max-width: 15ch;
+  }
+  .hero .sub { margin-top: 28px; max-width: 34em; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.45; letter-spacing: -.012em; color: var(--muted); }
+  .hero .sub b { color: var(--text); font-weight: 500; }
+  .hero .actions { margin-top: 36px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .stage { position: relative; margin-top: 88px; perspective: 1600px; }
+  .stage::before {
+    content: ""; position: absolute; left: 10%; right: 10%; top: -60px; height: 260px; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 60%, rgba(27,117,187,.42), rgba(38,169,224,.08) 45%, transparent 70%);
+    filter: blur(30px);
+  }
+  .frame {
+    position: relative; background: var(--raise); border: 1px solid var(--line-2);
+    box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 40px 120px -20px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06);
+    transform-origin: 50% 0;
+    transform: rotateX(var(--tilt, 0deg)) scale(var(--zoom, 1));
+    will-change: transform;
+  }
+  .chrome { display: flex; align-items: center; gap: 14px; height: 38px; padding: 0 14px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--quiet); }
+  .chrome .dots { display: flex; gap: 6px; }
+  .chrome .dots i { width: 9px; height: 9px; background: rgba(255,255,255,.12); }
+  .chrome .url { flex: 1; max-width: 320px; margin: 0 auto; height: 22px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.04); border: 1px solid var(--line); color: var(--muted); }
+  .chrome .spacer { width: 39px; }
+  .frame img { width: 100%; }
+  .stage-fade { position: absolute; left: -1px; right: -1px; bottom: -1px; height: 45%; background: linear-gradient(to bottom, transparent, var(--bg) 92%); pointer-events: none; }
+  .stage figcaption { position: absolute; left: 0; right: 0; bottom: 28px; text-align: center; font-size: 13.5px; color: var(--muted); }
+
+  /* Partner row */
+  .partners { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .partners .wrap { display: grid; grid-template-columns: 200px repeat(5, 1fr); align-items: stretch; }
+  .partners p { font-size: 13px; color: var(--quiet); line-height: 1.4; padding: 26px 24px 26px 0; align-self: center; }
+  .partners ul { display: contents; }
+  .partners li {
+    display: flex; align-items: center; justify-content: center; text-align: center; padding: 26px 12px;
+    border-left: 1px solid var(--line); font-weight: 600; font-size: 15px; letter-spacing: -.02em; color: #AEB8C4;
+    transition: color .25s;
+  }
+  .partners li:hover { color: var(--text); }
 
   /* Sections */
-  .section { padding: clamp(88px, 11vw, 136px) 0; border-bottom: 1px solid var(--line); }
-  .head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: end; margin-bottom: clamp(48px, 6vw, 72px); }
+  .section { padding: 152px 0 0; }
+  .intro { max-width: 980px; }
+  .intro h2, .statement {
+    font-weight: 600; font-size: clamp(28px, 3.3vw, 42px); line-height: 1.1; letter-spacing: -.035em;
+  }
+  .intro h2 span, .statement span { color: var(--quiet); }
+  .intro .more { margin-top: 24px; font-size: 15px; color: var(--muted); }
+  .kicker { display: inline-block; font-size: 14px; color: var(--sky); margin-bottom: 20px; letter-spacing: -.005em; }
 
-  /* Work */
-  .feature { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
-  .feature + .feature { margin-top: clamp(80px, 10vw, 120px); }
-  .feature.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .feature.flip figure { order: 2; }
-  .shot { overflow: hidden; border: 1px solid var(--line-2); background: var(--panel); }
-  .shot img { filter: brightness(.86) saturate(.95); transition: transform .8s var(--ease), filter .5s var(--ease); }
-  .feature:hover .shot img { transform: scale(1.025); filter: none; }
-  .feature h3 { font-size: clamp(1.6rem, 2.4vw, 2rem); }
-  .feature .site { display: inline-block; margin-top: 2px; font-size: 0.9rem; }
-  .feature .body { margin-top: 14px; color: var(--muted); }
-  .stats { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-2); }
-  .stats div { padding: 18px 16px 0 0; }
-  .stats div + div { padding-left: 16px; border-left: 1px solid var(--line); }
-  .stats dd { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; color: var(--text); }
-  .stats dt { margin-top: 6px; font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
-  .stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  /* Bento */
+  .bento { margin-top: 64px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+  .card {
+    position: relative; overflow: hidden; background: var(--raise); border: 1px solid var(--line);
+    display: flex; flex-direction: column; isolation: isolate;
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .35s;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(38,169,224,.10), transparent 65%);
+  }
+  .card:hover::before { opacity: 1; }
+  .card .txt { padding: 32px 32px 0; }
+  .card .ind { font-size: 13px; color: var(--sky); }
+  .card h3 { margin-top: 10px; font-weight: 600; font-size: 24px; letter-spacing: -.03em; line-height: 1.15; }
+  .card h3 a { display: inline-flex; align-items: center; gap: 8px; }
+  .card h3 a svg { width: 12px; height: 12px; color: var(--quiet); transition: color .2s, transform .25s var(--ease); }
+  .card h3 a:hover svg { color: var(--text); transform: translate(2px,-2px); }
+  .card p.desc { margin-top: 10px; color: var(--muted); font-size: 15.5px; line-height: 1.55; max-width: 34em; }
+  .metrics { display: flex; flex-wrap: wrap; gap: 0; margin-top: 28px; border-top: 1px solid var(--line); }
+  .metrics div, .figures div { display: flex; flex-direction: column; }
+  .metrics dt, .figures dt { order: 1; }
+  .metrics div { flex: 1 1 0; min-width: 120px; padding: 18px 20px 20px 0; }
+  .metrics div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+  .metrics dd { font-weight: 600; font-size: 30px; letter-spacing: -.04em; line-height: 1.1; }
+  .metrics dt { margin-top: 4px; font-size: 13px; color: var(--muted); line-height: 1.35; }
 
-  .aurora { margin-top: clamp(80px, 10vw, 120px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 64px); padding: clamp(28px, 4vw, 48px); background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--sky); }
-  .aurora .body { margin-top: 14px; color: var(--muted); }
-  .aurora .stats { margin-top: 0; }
+  .c-k12 { grid-column: span 12; display: grid; grid-template-columns: 5fr 7fr; }
+  .c-k12 .txt { padding: 40px; display: flex; flex-direction: column; }
+  .c-k12 .metrics { margin-top: auto; }
+  .c-k12 .shot { padding: 40px 0 0; align-self: end; }
+  .c-k12 .shot img, .c-campus .shot img { border: 1px solid var(--line-2); border-right: 0; border-bottom: 0; filter: brightness(.9); transition: transform .8s var(--ease), filter .4s; transform-origin: 0 100%; }
+  .card:hover .shot img { transform: scale(1.02); filter: brightness(1); }
+  .c-campus { grid-column: span 7; }
+  .c-campus .shot { margin: 32px 0 0 32px; }
+  .c-aurora { grid-column: span 5; }
+  .c-aurora .ui { margin: 28px 32px 0; border: 1px solid var(--line-2); background: var(--bg); font-size: 13px; }
+  .ui .bar { display: flex; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--line); color: var(--muted); }
+  .ui .bar b { color: var(--text); font-weight: 500; }
+  .ui li { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 11px 14px; border-bottom: 1px solid var(--line); color: #C9D2DC; }
+  .ui li:last-child { border-bottom: 0; }
+  .ui .st { font-size: 12px; padding: 3px 8px; border: 1px solid var(--line-2); color: var(--muted); }
+  .ui .st.ok { color: #7FD3F5; border-color: rgba(38,169,224,.4); background: rgba(38,169,224,.08); }
+  .c-aurora .metrics, .c-campus .metrics { margin: 28px 32px 0; }
+  .c-aurora { padding-bottom: 0; }
+  .c-aurora .metrics { margin-bottom: 0; margin-top: auto; padding-top: 28px; border-top: 0; }
+  .c-aurora .metrics > div { border-top: 1px solid var(--line); }
+  .c-ent { grid-column: span 4; padding: 28px; }
+  .c-ent .txt { padding: 0; }
+  .c-ent h3 { font-size: 19px; }
+  .c-ent p.desc { font-size: 15px; }
+  .c-ent .big { margin-top: auto; padding-top: 36px; display: flex; align-items: baseline; gap: 10px; }
+  .c-ent .big b { font-weight: 600; font-size: 40px; letter-spacing: -.045em; line-height: 1; }
+  .c-ent .big span { color: var(--muted); font-size: 14px; }
 
-  .others { margin-top: clamp(80px, 10vw, 120px); }
-  .others h3 { margin-bottom: 18px; }
-  .others li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) minmax(0, 2fr); gap: 24px; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--line); }
-  .others li:last-child { border-bottom: 1px solid var(--line); }
-  .others .ind { color: var(--muted); font-size: 0.9rem; }
-  .others .what b { font-weight: 600; }
-  .others .what span { color: var(--muted); }
-  .others .res { text-align: right; font-weight: 600; font-size: 1.5rem; letter-spacing: -0.03em; color: var(--sky); line-height: 1.2; }
-  .others .res small { display: block; font-size: 0.8rem; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+  /* Capabilities */
+  .caps { margin-top: 64px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .caps li { position: relative; padding: 32px 32px 40px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; isolation: isolate; }
+  .caps li::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .35s; background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(38,169,224,.09), transparent 65%); }
+  .caps li:hover::before { opacity: 1; }
+  .caps svg { width: 26px; height: 26px; color: var(--sky); stroke: currentColor; fill: none; stroke-width: 1.5; }
+  .caps h3 { margin-top: 28px; font-weight: 600; font-size: 17px; letter-spacing: -.02em; }
+  .caps p { margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1.55; }
 
-  /* Services */
-  .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; }
-  .services li { padding: 26px 0 34px; border-top: 1px solid var(--line-2); position: relative; }
-  .services li::before { content: ""; position: absolute; top: -1px; left: 0; width: 28px; height: 3px; background: var(--sky); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
-  .services li:hover::before { transform: scaleX(1); }
-  .services h3 { font-size: 1.08rem; }
-  .services p { margin-top: 8px; color: var(--muted); font-size: 0.93rem; }
-
-  /* Process timeline */
-  .phases { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px; padding-top: 46px; }
-  .phases::before { content: ""; position: absolute; top: 7px; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--sky), var(--cobalt) 60%, var(--line-2)); transform-origin: left; }
-  .phases li { position: relative; }
-  .phases li::before { content: ""; position: absolute; top: -46px; left: 0; width: 16px; height: 16px; background: var(--sky); box-shadow: 0 0 0 6px var(--bg); }
-  .phases .n { font-size: 0.82rem; color: var(--sky); font-weight: 500; }
-  .phases h3 { margin-top: 2px; font-size: 1.4rem; }
-  .phases p { margin-top: 10px; color: var(--muted); font-size: 0.93rem; }
-  .phases .gets { margin-top: 14px; font-size: 0.86rem; color: var(--text); }
-  .timing { margin-top: 56px; color: var(--muted); }
+  /* Process */
+  .steps { margin-top: 64px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+  .steps::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--line-2); }
+  .steps::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, var(--cobalt), var(--sky)); transform-origin: 0 50%; }
+  .steps > li { position: relative; padding: 36px 32px 0 0; }
+  .steps > li::before { content: ""; position: absolute; top: -4px; left: 0; width: 9px; height: 9px; background: var(--bg); border: 1px solid var(--sky); }
+  .steps .n { font-size: 13px; color: var(--sky); }
+  .steps h3 { margin-top: 8px; font-weight: 600; font-size: 22px; letter-spacing: -.03em; }
+  .steps p { margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+  .steps .gets { margin-top: 22px; padding-top: 16px; border-top: 1px dashed var(--line-2); font-size: 13.5px; }
+  .steps .gets b { display: block; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+  .steps .gets li { color: var(--muted); line-height: 1.7; }
+  .timing { margin-top: 56px; padding: 22px 26px; border: 1px solid var(--line); background: var(--raise); color: var(--muted); font-size: 15px; display: flex; gap: 8px; flex-wrap: wrap; }
   .timing strong { color: var(--text); font-weight: 500; }
 
   /* Community */
-  .figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
-  .figures div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 28px 20px 28px 0; }
-  .figures div + div { padding-left: 24px; border-left: 1px solid var(--line); }
-  .figures dd { font-size: clamp(2rem, 3.4vw, 2.75rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; }
-  .figures dt { margin-top: 8px; color: var(--muted); font-size: 0.88rem; line-height: 1.5; max-width: 22ch; }
-  .orgs { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
-  .orgs .tag { font-size: 0.82rem; color: var(--sky); margin-top: 2px; }
-  .orgs p { margin-top: 10px; color: var(--muted); font-size: 0.93rem; }
-  .orgs .nums { color: var(--text); font-size: 0.88rem; }
+  .figures { margin-top: 64px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .figures div { padding: 36px 28px 36px 0; }
+  .figures div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+  .figures dd { font-weight: 600; font-size: clamp(38px, 4.6vw, 58px); letter-spacing: -.05em; line-height: 1; }
+  .figures dt { margin-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.4; max-width: 18em; }
+  .orgs { margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .orgs .card { padding: 28px; }
+  .orgs h3 { margin-top: 0; font-size: 19px; }
+  .orgs .tag { margin-top: 6px; font-size: 13.5px; color: var(--sky); }
+  .orgs p.desc { margin-top: 14px; }
+  .orgs .nums { margin-top: auto; padding-top: 24px; font-size: 14px; color: var(--text); }
 
   /* Company */
-  .facts > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 32px; padding: 18px 0; border-top: 1px solid var(--line); }
-  .facts > div:last-child { border-bottom: 1px solid var(--line); }
-  .facts dt { font-weight: 500; }
-  .facts dd { color: var(--muted); }
+  .company { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
+  .facts div { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 20px 0; border-top: 1px solid var(--line); }
+  .facts div:last-child { border-bottom: 1px solid var(--line); }
+  .facts dt { color: var(--muted); font-size: 14.5px; }
+  .facts dd { font-size: 15.5px; line-height: 1.55; }
 
   /* Contact */
-  .contact { border-bottom: 0; }
-  .contact-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 104px); }
-  .contact .lead { margin-top: 20px; }
-  .reach { margin-top: 36px; }
-  .reach div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
-  .reach div:last-child { border-bottom: 1px solid var(--line); }
-  .reach dt { color: var(--quiet); font-size: 0.88rem; }
+  .contact { padding-bottom: 152px; }
+  .cta-band { position: relative; border: 1px solid var(--line); background: var(--raise); overflow: hidden; display: grid; grid-template-columns: 5fr 7fr; }
+  .cta-band::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 60% 80% at 0% 100%, rgba(27,117,187,.22), transparent 70%);
+  }
+  .cta-copy { position: relative; padding: 48px; display: flex; flex-direction: column; border-right: 1px solid var(--line); }
+  .cta-copy h2 { font-weight: 600; font-size: clamp(32px, 3.8vw, 48px); line-height: 1.04; letter-spacing: -.045em; }
+  .cta-copy p { margin-top: 18px; color: var(--muted); font-size: 16px; max-width: 30em; }
+  .reach { margin-top: auto; padding-top: 48px; }
+  .reach div { display: grid; grid-template-columns: 72px minmax(0,1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+  .reach dt { color: var(--quiet); }
   .reach dd { overflow-wrap: anywhere; }
-  .reach a { color: var(--text); text-decoration-color: var(--line-2); }
-  .reach a:hover { color: var(--sky); text-decoration-color: var(--sky); }
+  .reach a { border-bottom: 1px solid var(--line-2); transition: border-color .2s; }
+  .reach a:hover { border-color: var(--sky); }
+  form { position: relative; padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-content: start; }
+  .field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .field.wide, .form-foot { grid-column: 1 / -1; }
+  label { font-size: 13.5px; color: #C3CCD6; }
+  .opt { color: var(--quiet); }
+  input, select, textarea {
+    width: 100%; font-family: inherit; font-size: 15px; line-height: 1.4; color: var(--text); background: rgba(0,0,0,.35);
+    border: 1px solid var(--line-2); padding: 11px 12px; transition: border-color .2s, box-shadow .2s;
+  }
+  select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
+  select option { background: var(--raise-2); }
+  textarea { min-height: 132px; resize: vertical; }
+  input:hover, select:hover, textarea:hover { border-color: rgba(255,255,255,.24); }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--sky); box-shadow: 0 0 0 3px rgba(38,169,224,.18); }
+  .hint { font-size: 13px; color: var(--quiet); }
+  .err { display: none; font-size: 13px; color: #FF9B8F; }
+  .invalid .err { display: block; }
+  .invalid input, .invalid textarea { border-color: #E5655A; }
+  .form-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 4px; }
+  .status { font-size: 14px; color: #7FD3F5; }
 
-  form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-content: start; padding: clamp(24px, 3.5vw, 40px); background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--cobalt); }
-  .field { display: grid; gap: 6px; align-content: start; }
-  .field.wide { grid-column: 1 / -1; }
-  label { font-size: 0.88rem; font-weight: 500; }
-  label .opt { color: var(--quiet); font-weight: 400; }
-  input, select, textarea { width: 100%; font: 400 0.95rem/1.4 var(--font); color: var(--text); background: var(--bg); border: 1px solid var(--line-2); padding: 12px 14px; transition: border-color .2s; }
-  textarea { min-height: 130px; resize: vertical; }
-  select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2326A9E0' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--sky); }
-  .hint { font-size: 0.82rem; color: var(--quiet); }
-  .err { display: none; font-size: 0.84rem; color: #FDA29B; }
-  .field.invalid input, .field.invalid textarea { border-color: #F97066; }
-  .field.invalid .err { display: block; }
-  .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-  .status { color: #75E0A7; font-size: 0.92rem; }
+  /* Footer */
+  footer { border-top: 1px solid var(--line); padding: 64px 0 40px; font-size: 14px; color: var(--muted); }
+  .foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr; gap: 40px; }
+  .foot-grid h2 { font-size: 13.5px; font-weight: 500; color: var(--text); margin-bottom: 14px; }
+  .foot-grid li + li { margin-top: 10px; }
+  .foot-grid a { transition: color .2s; }
+  .foot-grid a:hover { color: var(--text); }
+  .foot-grid .about p { margin-top: 18px; max-width: 26em; line-height: 1.55; }
+  .legal { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--quiet); font-size: 13px; }
 
-  footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--quiet); font-size: 0.85rem; }
-  footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
-  footer nav { display: flex; flex-wrap: wrap; gap: 24px; }
-  footer a { color: var(--muted); text-decoration: none; }
-  footer a:hover { color: var(--sky); }
-
-  /* ---------- Motion ---------- */
+  /* Motion: one load sequence, a scroll-flattened product frame, quiet reveals */
   @media (prefers-reduced-motion: no-preference) {
-    /* Hero entrance */
-    .hero .lift { opacity: 0; transform: translateY(22px); animation: lift .9s var(--ease) forwards; }
-    .hero .lift:nth-child(1) { animation-delay: .05s; }
-    .hero .lift:nth-child(2) { animation-delay: .18s; }
-    .hero .lift:nth-child(3) { animation-delay: .3s; }
-    .hero figure .lift:nth-child(2) { animation-delay: .35s; }
-    @keyframes lift { to { opacity: 1; transform: none; } }
-
-    /* Traces draw in, then their end nodes appear */
-    .traces path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s var(--ease) forwards; }
-    .traces path:nth-child(2) { animation-delay: .12s; }
-    .traces path:nth-child(3) { animation-delay: .24s; }
-    .traces path:nth-child(4) { animation-delay: .18s; }
-    .traces path:nth-child(5) { animation-delay: .3s; }
-    .traces path:nth-child(6) { animation-delay: .42s; }
-    .traces rect { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0) rotate(45deg); animation: node .5s var(--ease) forwards; }
-    .traces rect:nth-of-type(1) { animation-delay: 1.15s; }
-    .traces rect:nth-of-type(2) { animation-delay: 1.3s; }
-    .traces rect:nth-of-type(3) { animation-delay: 1.25s; }
-    .traces rect:nth-of-type(4) { animation-delay: 1.4s; }
-    @keyframes draw { to { stroke-dashoffset: 0; } }
-    @keyframes node { to { opacity: 1; transform: none; } }
-    .traces rect.pulse { animation: node .5s var(--ease) 1.3s forwards, pulse 2.8s ease-in-out 2s infinite; }
-    @keyframes pulse { 0%, 100% { fill: var(--sky); } 50% { fill: #9BDDF7; } }
-
-    /* Scroll reveals (only when JS is running, so content never stays hidden) */
-    .js [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, 0s); }
+    .js .rise { opacity: 0; filter: blur(10px); transform: translateY(18px); animation: rise 1.1s var(--ease) forwards; animation-delay: calc(var(--i, 0) * 110ms + 80ms); }
+    .js .stage.rise { transform: translateY(48px); animation-duration: 1.5s; }
+    @keyframes rise { to { opacity: 1; filter: blur(0); transform: none; } }
+    .js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease) var(--d, 0s), transform .9s var(--ease) var(--d, 0s); }
     .js [data-reveal].in { opacity: 1; transform: none; }
-
-    /* Timeline draws across, nodes follow */
-    .js .phases::before { transform: scaleX(0); transition: transform 1.4s var(--ease) .1s; }
-    .js .phases.in::before { transform: scaleX(1); }
-    .js .phases li::before { transform: scale(0); transition: transform .45s var(--ease); }
-    .js .phases.in li::before { transform: scale(1); }
-    .js .phases.in li:nth-child(2)::before { transition-delay: .4s; }
-    .js .phases.in li:nth-child(3)::before { transition-delay: .75s; }
-    .js .phases.in li:nth-child(4)::before { transition-delay: 1.1s; }
+    .js .steps::after { transform: scaleX(0); transition: transform 1.6s var(--ease) .2s; }
+    .js .steps.in::after { transform: scaleX(1); }
+    .js .steps > li::before { opacity: 0; transition: opacity .3s, background .3s; transition-delay: calc(var(--k) * .35s + .3s); }
+    .js .steps.in > li::before { opacity: 1; background: var(--sky); }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .frame { transform: none; }
   }
 
-  /* ---------- Responsive ---------- */
-  @media (max-width: 1024px) {
+  /* Responsive */
+  @media (max-width: 1040px) {
     .nav { gap: 20px; }
-    .hero-grid { grid-template-columns: 1fr; }
-    .hero h1 { max-width: 15ch; }
-    .traces { left: 32%; }
-    .feature, .feature.flip, .aurora { grid-template-columns: 1fr; }
-    .feature.flip figure { order: 0; }
-    .services { grid-template-columns: 1fr 1fr; }
-    .phases { grid-template-columns: 1fr 1fr; row-gap: 72px; }
-    .phases::before { display: none; }
-    .figures { grid-template-columns: 1fr 1fr; }
-    .figures div:nth-child(3) { padding-left: 0; border-left: 0; }
-    .figures div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-    .orgs { grid-template-columns: 1fr 1fr; }
-    .contact-grid { grid-template-columns: minmax(0, 1fr); }
+    .header-cta .btn-line { display: none; }
+    .partners .wrap { grid-template-columns: repeat(5, 1fr); }
+    .partners p { grid-column: 1 / -1; padding: 20px 0 0; }
+    .partners li:nth-child(1) { border-left: 0; }
+    .c-k12 { grid-template-columns: 1fr; }
+    .c-k12 .shot { padding: 0 0 0 40px; }
+    .c-k12 .metrics { margin-top: 32px; }
+    .c-campus, .c-aurora { grid-column: span 12; }
+    .c-aurora .metrics { margin-bottom: 0; }
+    .c-aurora .ui { margin-top: 28px; }
+    .c-ent { grid-column: span 12; }
+    .caps { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; row-gap: 48px; }
+    .steps::before, .steps::after { display: none; }
+    .steps > li { border-top: 1px solid var(--line-2); }
+    .company { grid-template-columns: 1fr; gap: 40px; }
+    .cta-band { grid-template-columns: 1fr; }
+    .cta-copy { border-right: 0; border-bottom: 1px solid var(--line); }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 760px) {
-    .site-header .wrap { gap: 14px; }
-    .nav { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 4px var(--gutter) 16px; }
+    .wrap { padding: 0 20px; }
+    .site-header .wrap { gap: 16px; }
+    .header-cta { display: none; }
+    .menu-toggle { display: inline-flex; align-items: center; }
+    .nav { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: rgba(5,8,13,.97); border-bottom: 1px solid var(--line); padding: 8px 20px 16px; }
     .nav.open { display: flex; }
-    .nav a { padding: 14px 0; font-size: 1rem; border-bottom: 1px solid var(--line); }
-    .nav a::after { display: none; }
-    .menu-toggle { display: block; }
-    .site-header .btn { display: none; }
-    .traces { display: none; }
-    .head { grid-template-columns: 1fr; gap: 16px; }
-    .stats dd { font-size: 1.4rem; }
-    .others li { grid-template-columns: 1fr auto; gap: 4px 16px; }
-    .others .ind { grid-column: 1 / -1; }
-    .services, .orgs { grid-template-columns: 1fr; }
-    .phases { grid-template-columns: 1fr; row-gap: 0; padding-top: 0; padding-left: 36px; }
-    .phases::before { display: block; top: 6px; bottom: 6px; left: 7px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, var(--sky), var(--line-2)); transform-origin: top; }
-    .js .phases::before { transform: scaleY(0); }
-    .js .phases.in::before { transform: scaleY(1); }
-    .phases li { padding-bottom: 36px; }
-    .phases li::before { top: 4px; left: -36px; }
-    .facts > div { grid-template-columns: 1fr; gap: 2px; }
+    .nav a { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 16px; color: var(--text); }
+    .hero { padding-top: 64px; }
+    .stage { margin-top: 56px; }
+    .chrome .url { max-width: 180px; }
+    .stage figcaption { bottom: 12px; font-size: 13px; padding: 0 20px; }
+    .partners .wrap { grid-template-columns: 1fr 1fr; }
+    .partners li { border-left: 0; border-top: 1px solid var(--line); justify-content: flex-start; padding: 16px 0; }
+    .partners li:nth-child(even) { border-left: 1px solid var(--line); padding-left: 16px; }
+    .partners li:last-child { grid-column: 1 / -1; border-left: 0; padding-left: 0; }
+    .section { padding-top: 104px; }
+    .bento { margin-top: 44px; }
+    .card .txt, .c-k12 .txt { padding: 24px 24px 0; }
+    .c-k12 .shot { padding: 0 0 0 24px; }
+    .c-k12 .txt { padding-bottom: 28px; }
+    .c-campus .shot { margin: 24px 0 0 24px; }
+    .c-aurora .ui, .c-campus .metrics, .c-aurora .metrics { margin-left: 24px; margin-right: 24px; }
+    .c-ent { padding: 24px; }
+    .metrics div { padding-right: 12px; min-width: 0; }
+    .metrics div + div { padding-left: 12px; }
+    .metrics dd { font-size: 24px; }
+    .caps { grid-template-columns: 1fr; margin-top: 44px; }
+    .caps li { padding: 26px 24px 30px; }
+    .caps h3 { margin-top: 18px; }
+    .steps { grid-template-columns: 1fr; row-gap: 40px; margin-top: 44px; }
+    .figures { grid-template-columns: 1fr 1fr; }
+    .figures div { padding: 26px 16px 26px 0; }
+    .figures div + div { padding-left: 16px; }
+    .figures div:nth-child(3) { border-left: 0; padding-left: 0; }
+    .figures div:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .orgs { grid-template-columns: 1fr; }
+    .facts div { grid-template-columns: 1fr; gap: 4px; }
+    .contact { padding-bottom: 96px; }
+    .cta-copy, form { padding: 28px 24px; }
     form { grid-template-columns: 1fr; }
-    footer .wrap { flex-direction: column; align-items: flex-start; }
+    .foot-grid { grid-template-columns: 1fr; gap: 32px; }
   }
 </style>
 </head>
@@ -293,20 +377,23 @@
 
 <a class="sr-only skip" href="#main">Skip to content</a>
 
-<header class="site-header">
+<header class="site-header" id="site-header">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="APS Data Technologies, home">
-      <span class="logo-mark"><img src="https://www.apsdatatechnologies.com/logo.png" alt="" width="50" height="51"></span>
+      <span class="logo-mark"><img src="https://www.apsdatatechnologies.com/logo.png" alt="" width="34" height="35"></span>
       <span class="wordmark"><b>APS DATA</b><span>TECHNOLOGIES</span></span>
     </a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#work">Work</a>
-      <a href="#services">Services</a>
+      <a href="#capabilities">Capabilities</a>
       <a href="#process">Process</a>
       <a href="#community">Community</a>
       <a href="#company">Company</a>
     </nav>
-    <a class="btn btn-primary" href="#contact">Contact us</a>
+    <div class="header-cta">
+      <a class="btn btn-line btn-sm" href="tel:+13125604654">312-560-4654</a>
+      <a class="btn btn-light btn-sm" href="#contact">Start a project</a>
+    </div>
     <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
 </header>
@@ -314,118 +401,131 @@
 <main id="main">
   <span id="top"></span>
 
-  <!-- Hero -->
   <section class="hero" aria-labelledby="hero-h">
-    <div class="wrap hero-grid">
-      <div>
-        <h1 id="hero-h" class="lift">We build the systems that run modern institutions.</h1>
-        <p class="lead lift">Operations software for school districts, cities, universities and enterprises. Shipping since 2011, with AI and machine learning since 2019.</p>
-        <div class="actions lift">
-          <a class="btn btn-primary" href="#contact">Start a project</a>
-          <a class="btn btn-ghost" href="#work">See our work</a>
-        </div>
+    <div class="wrap">
+      <h1 id="hero-h" class="rise">The systems modern institutions run on.</h1>
+      <p class="sub rise" style="--i:1"><b>Operations software and AI for school districts, cities, universities and enterprises.</b> Built in Chicago since 2011, with machine learning in production since 2019.</p>
+      <div class="actions rise" style="--i:2">
+        <a class="btn btn-light" href="#contact">Start a project <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        <a class="btn btn-line" href="#work">See client work</a>
       </div>
-      <figure>
-        <svg class="traces" viewBox="0 0 820 520" aria-hidden="true" focusable="false">
-          <path pathLength="1" d="M0 150H470L530 46H820"/>
-          <path pathLength="1" d="M0 176H485L545 72"/>
-          <path pathLength="1" d="M0 202H500L548 119"/>
-          <path pathLength="1" d="M0 304H445L493 387"/>
-          <path pathLength="1" d="M0 330H430L490 434H820"/>
-          <path pathLength="1" d="M0 356H415L475 460H530"/>
-          <rect x="537" y="64" width="16" height="16" class="pulse"/>
-          <rect x="540" y="111" width="16" height="16"/>
-          <rect x="485" y="379" width="16" height="16"/>
-          <rect x="522" y="452" width="16" height="16"/>
-        </svg>
-        <div class="lift">
+
+      <figure class="stage rise" style="--i:3">
+        <div class="frame" id="frame">
+          <div class="chrome" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">k12erp.com</span><span class="spacer"></span></div>
           <img src="images/k12erp-modules.jpg" width="1600" height="828" alt="K12 ERP: the module list with Time and Attendance open, showing substitute calling, absence forecasting and ISBE state reports">
-          <figcaption>K12 ERP, our platform for school districts.</figcaption>
         </div>
+        <div class="stage-fade"></div>
+        <figcaption>K12 ERP, our district operations platform</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="partners" aria-label="Platforms and partners">
+    <div class="wrap">
+      <p>Platforms we built and organizations we work with</p>
+      <ul>
+        <li>Town of Aurora</li>
+        <li>K12 ERP</li>
+        <li>Campus USA</li>
+        <li>Ready Set STEM</li>
+        <li>APS Training Academy</li>
+      </ul>
     </div>
   </section>
 
   <!-- Work -->
   <section class="section" id="work" aria-labelledby="work-h">
     <div class="wrap">
-      <div class="head" data-reveal>
-        <h2 id="work-h">Client work</h2>
-        <p class="lead">Platforms in production for a city, school districts, universities and private companies, and what each one changed.</p>
+      <div class="intro" data-reveal>
+        <h2 id="work-h">Client work. <span>Platforms in production for a city, school districts, universities and private companies, and what each one changed.</span></h2>
       </div>
 
-      <article class="feature" aria-labelledby="k12-h">
-        <figure class="shot" data-reveal>
-          <img src="images/k12erp.jpg" width="1600" height="689" alt="The K12 ERP website" loading="lazy">
-        </figure>
-        <div data-reveal style="--d:.12s">
-          <span class="label">K-12 education</span>
-          <h3 id="k12-h">K12 ERP</h3>
-          <a class="site" href="https://www.k12erp.com" target="_blank" rel="noopener">k12erp.com<span class="sr-only"> (opens in a new tab)</span></a>
-          <p class="body">One system for running a school district: hiring, payroll, benefits, finance, transportation and grants. 13 modules, built for Illinois rules (TRS, IMRF, SOPPA and BIPA).</p>
-          <dl class="stats">
-            <div><dt>yearly savings per district</dt><dd data-count>$2.5M</dd></div>
-            <div><dt>less admin time</dt><dd data-count>40%</dd></div>
-            <div><dt>of processes automated</dt><dd data-count>85%</dd></div>
-          </dl>
-        </div>
-      </article>
+      <div class="bento">
+        <article class="card c-k12" aria-labelledby="k12-h" data-reveal>
+          <div class="txt">
+            <span class="ind">K-12 education</span>
+            <h3 id="k12-h"><a href="https://www.k12erp.com" target="_blank" rel="noopener">K12 ERP <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr-only"> (opens k12erp.com in a new tab)</span></a></h3>
+            <p class="desc">One system for running a school district: hiring, payroll, benefits, finance, transportation and grants. 13 modules, built for Illinois rules (TRS, IMRF, SOPPA and BIPA).</p>
+            <dl class="metrics">
+              <div><dt>yearly savings per district</dt><dd data-count>$2.5M</dd></div>
+              <div><dt>less admin time</dt><dd data-count>40%</dd></div>
+              <div><dt>of processes automated</dt><dd data-count>85%</dd></div>
+            </dl>
+          </div>
+          <div class="shot"><img src="images/k12erp.jpg" width="1600" height="689" alt="The K12 ERP website" loading="lazy"></div>
+        </article>
 
-      <article class="feature flip" aria-labelledby="campus-h">
-        <figure class="shot" data-reveal>
-          <img src="images/campususa.jpg" width="1600" height="794" alt="The Campus USA website" loading="lazy">
-        </figure>
-        <div data-reveal style="--d:.12s">
-          <span class="label">Higher education</span>
-          <h3 id="campus-h">Campus USA</h3>
-          <a class="site" href="https://www.campususaedu.com" target="_blank" rel="noopener">campususaedu.com<span class="sr-only"> (opens in a new tab)</span></a>
-          <p class="body">A shared AI training program for universities: 15 tracks and 300 modules, with students working on live industry projects.</p>
-          <dl class="stats">
+        <article class="card c-campus" aria-labelledby="campus-h" data-reveal>
+          <div class="txt">
+            <span class="ind">Higher education</span>
+            <h3 id="campus-h"><a href="https://www.campususaedu.com" target="_blank" rel="noopener">Campus USA <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr-only"> (opens campususaedu.com in a new tab)</span></a></h3>
+            <p class="desc">A shared AI training program for universities: 15 tracks and 300 modules, with students working on live industry projects.</p>
+          </div>
+          <dl class="metrics">
             <div><dt>cost savings for universities</dt><dd>40–60%</dd></div>
             <div><dt>partner universities</dt><dd data-count>20+</dd></div>
             <div><dt>live industry projects</dt><dd data-count>11</dd></div>
           </dl>
-        </div>
-      </article>
+          <div class="shot"><img src="images/campususa.jpg" width="1600" height="794" alt="The Campus USA website" loading="lazy"></div>
+        </article>
 
-      <article class="aurora" aria-labelledby="aurora-h" data-reveal>
-        <div>
-          <span class="label">Local government</span>
-          <h3 id="aurora-h">Destination Aurora</h3>
-          <p class="body">A single app for downtown Aurora, Illinois, built with the town: dining, events, smart parking, a 3D digital twin and online permits.</p>
-        </div>
-        <dl class="stats">
-          <div><dt>faster permit processing</dt><dd data-count>60%</dd></div>
-          <div><dt>city services in one app</dt><dd data-count>6</dd></div>
-          <div><dt>tourism listings online</dt><dd data-count>100%</dd></div>
-        </dl>
-      </article>
+        <article class="card c-aurora" aria-labelledby="aurora-h" data-reveal style="--d:.08s">
+          <div class="txt">
+            <span class="ind">Local government</span>
+            <h3 id="aurora-h">Destination Aurora</h3>
+            <p class="desc">A single app for downtown Aurora, Illinois, built with the town: dining, events, smart parking, a 3D digital twin and online permits.</p>
+          </div>
+          <div class="ui" aria-hidden="true">
+            <div class="bar"><b>Permits</b><span>Online</span></div>
+            <ul>
+              <li><span>Sidewalk dining</span><span class="st ok">Approved</span></li>
+              <li><span>Special event</span><span class="st">In review</span></li>
+              <li><span>Business signage</span><span class="st">Submitted</span></li>
+            </ul>
+          </div>
+          <dl class="metrics">
+            <div><dt>faster permit processing</dt><dd data-count>60%</dd></div>
+            <div><dt>city services in one app</dt><dd data-count>6</dd></div>
+            <div><dt>tourism listings online</dt><dd data-count>100%</dd></div>
+          </dl>
+        </article>
 
-      <div class="others" data-reveal>
-        <h3>Enterprise platforms</h3>
-        <ul>
-          <li><span class="ind">Construction</span><span class="what"><b>Construction Intelligence.</b> <span>AI scheduling, resource tracking and progress reports.</span></span><span class="res"><span data-count>45%</span><small>fewer delays</small></span></li>
-          <li><span class="ind">Restaurants</span><span class="what"><b>Smart Restaurant Ops.</b> <span>Inventory forecasting, menu optimization and staff scheduling.</span></span><span class="res"><span data-count>35%</span><small>lower operating costs</small></span></li>
-          <li><span class="ind">Corporate learning</span><span class="what"><b>Corporate Learning.</b> <span>Personalized learning paths and skill-gap analysis.</span></span><span class="res"><span data-count>3×</span><small>faster skill growth</small></span></li>
-        </ul>
+        <article class="card c-ent" aria-labelledby="e1-h" data-reveal>
+          <span class="ind">Construction</span>
+          <h3 id="e1-h">Construction Intelligence</h3>
+          <p class="desc">AI scheduling, resource tracking and progress reports.</p>
+          <p class="big"><b data-count>45%</b><span>fewer delays</span></p>
+        </article>
+        <article class="card c-ent" aria-labelledby="e2-h" data-reveal style="--d:.08s">
+          <span class="ind">Restaurants</span>
+          <h3 id="e2-h">Smart Restaurant Ops</h3>
+          <p class="desc">Inventory forecasting, menu optimization and staff scheduling.</p>
+          <p class="big"><b data-count>35%</b><span>lower operating costs</span></p>
+        </article>
+        <article class="card c-ent" aria-labelledby="e3-h" data-reveal style="--d:.16s">
+          <span class="ind">Corporate learning</span>
+          <h3 id="e3-h">Corporate Learning</h3>
+          <p class="desc">Personalized learning paths and skill-gap analysis.</p>
+          <p class="big"><b data-count>3×</b><span>faster skill growth</span></p>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- Services -->
-  <section class="section" id="services" aria-labelledby="svc-h">
+  <!-- Capabilities -->
+  <section class="section" id="capabilities" aria-labelledby="cap-h">
     <div class="wrap">
-      <div class="head" data-reveal>
-        <h2 id="svc-h">What we do</h2>
-        <p class="lead">Every engagement is scoped against a measurable result, such as hours saved, costs cut or turnaround time, before work starts.</p>
+      <div class="intro" data-reveal>
+        <h2 id="cap-h">What we build. <span>Every engagement is scoped against a measurable result, such as hours saved, costs cut or turnaround time, before work starts.</span></h2>
       </div>
-      <ul class="services">
-        <li data-reveal><h3>Workflow automation</h3><p>Automated workflows with human sign-off, connected to your ERP, CRM and RPA tools.</p></li>
-        <li data-reveal style="--d:.08s"><h3>Analytics and reporting</h3><p>Dashboards, KPIs, forecasting and anomaly alerts on your operational data.</p></li>
-        <li data-reveal style="--d:.16s"><h3>Custom machine learning</h3><p>Models trained on your data, taken to production on AWS, Azure or Google Cloud.</p></li>
-        <li data-reveal><h3>AI assistants</h3><p>Assistants for support, internal knowledge and request triage that act in your systems.</p></li>
-        <li data-reveal style="--d:.08s"><h3>Process automation</h3><p>Paper and spreadsheet processes rebuilt end to end, through compliance reporting.</p></li>
-        <li data-reveal style="--d:.16s"><h3>Cloud infrastructure</h3><p>Secure, cost-controlled AI infrastructure that meets FERPA and SOC 2 requirements.</p></li>
+      <ul class="caps" data-reveal>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7v5H3zM14 13h7v5h-7zM10 8.5h3a2 2 0 0 1 2 2V13"/></svg><h3>Workflow automation</h3><p>Automated workflows with human sign-off, connected to your ERP, CRM and RPA tools.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 16v-4M11 16V8M16 16v-6M20 4l-5 4-4-2-5 4"/></svg><h3>Analytics and reporting</h3><p>Dashboards, KPIs, forecasting and anomaly alerts on your operational data.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h4v4H5zM15 5h4v4h-4zM10 15h4v4h-4zM7 9v3h10V9M12 12v3"/></svg><h3>Custom machine learning</h3><p>Models trained on your data, taken to production on AWS, Azure or Google Cloud.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"/></svg><h3>AI assistants</h3><p>Assistants for support, internal knowledge and request triage that act in your systems.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 13l2 2 4-4"/></svg><h3>Process automation</h3><p>Paper and spreadsheet processes rebuilt end to end, through compliance reporting.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6zM9 12l2 2 4-4"/></svg><h3>Cloud infrastructure</h3><p>Secure, cost-controlled AI infrastructure that meets FERPA and SOC 2 requirements.</p></li>
       </ul>
     </div>
   </section>
@@ -433,15 +533,14 @@
   <!-- Process -->
   <section class="section" id="process" aria-labelledby="proc-h">
     <div class="wrap">
-      <div class="head" data-reveal>
-        <h2 id="proc-h">How a project runs</h2>
-        <p class="lead">Four phases, the same for every client. You see working software every week.</p>
+      <div class="intro" data-reveal>
+        <h2 id="proc-h">How a project runs. <span>Four phases, the same for every client. You see working software every week.</span></h2>
       </div>
-      <ol class="phases" data-reveal-line>
-        <li><span class="n">Phase 1</span><h3>Discovery</h3><p>We learn how your operations run and what leadership needs to see change.</p><p class="gets">Operations audit, ROI model, feasibility memo</p></li>
-        <li><span class="n">Phase 2</span><h3>Design</h3><p>Architecture, data model and workflows, checked against compliance and security.</p><p class="gets">System diagrams, data model, user flows</p></li>
-        <li><span class="n">Phase 3</span><h3>Build</h3><p>Short cycles with a demo every week, so you react to real software early.</p><p class="gets">Working software, weekly demos, deployment pipeline</p></li>
-        <li><span class="n">Phase 4</span><h3>Measure</h3><p>We track the numbers that justified the project and report on them after launch.</p><p class="gets">Metrics dashboard, adoption report, ongoing tuning</p></li>
+      <ol class="steps" data-reveal-line>
+        <li style="--k:0"><span class="n">Phase 1</span><h3>Discovery</h3><p>We learn how your operations run and what leadership needs to see change.</p><div class="gets"><b>You get</b><ul><li>Operations audit</li><li>ROI model</li><li>Feasibility memo</li></ul></div></li>
+        <li style="--k:1"><span class="n">Phase 2</span><h3>Design</h3><p>Architecture, data model and workflows, checked against compliance and security.</p><div class="gets"><b>You get</b><ul><li>System diagrams</li><li>Data model</li><li>User flows</li></ul></div></li>
+        <li style="--k:2"><span class="n">Phase 3</span><h3>Build</h3><p>Short cycles with a demo every week, so you react to real software early.</p><div class="gets"><b>You get</b><ul><li>Working software</li><li>Weekly demos</li><li>Deployment pipeline</li></ul></div></li>
+        <li style="--k:3"><span class="n">Phase 4</span><h3>Measure</h3><p>We track the numbers that justified the project and report on them after launch.</p><div class="gets"><b>You get</b><ul><li>Metrics dashboard</li><li>Adoption report</li><li>Ongoing tuning</li></ul></div></li>
       </ol>
       <p class="timing" data-reveal><strong>Each phase takes 2 to 6 weeks.</strong> You can stop after any phase and keep everything delivered so far.</p>
     </div>
@@ -450,9 +549,8 @@
   <!-- Community -->
   <section class="section" id="community" aria-labelledby="com-h">
     <div class="wrap">
-      <div class="head" data-reveal>
-        <h2 id="com-h">Free STEM education</h2>
-        <p class="lead">We fund and help run free coding, robotics and AI classes for students in underserved communities.</p>
+      <div class="intro" data-reveal>
+        <h2 id="com-h">Free STEM education. <span>We fund and help run free coding, robotics and AI classes for students in underserved communities.</span></h2>
       </div>
       <dl class="figures" data-reveal>
         <div><dt>students served</dt><dd data-count>14,800+</dd></div>
@@ -461,22 +559,22 @@
         <div><dt>female or non-binary students</dt><dd data-count>49%</dd></div>
       </dl>
       <div class="orgs">
-        <div data-reveal>
+        <div class="card" data-reveal>
           <h3>APS Training Academy</h3>
           <p class="tag"><span class="nowrap">501(c)(3)</span> non-profit, sponsored by APS</p>
-          <p>Free STEAM programs in Aurora, Illinois and nearby communities.</p>
+          <p class="desc">Free STEAM programs in Aurora, Illinois and nearby communities.</p>
           <p class="nums">2,800+ students, 28 programs</p>
         </div>
-        <div data-reveal style="--d:.1s">
+        <div class="card" data-reveal style="--d:.08s">
           <h3>Ready Set STEM</h3>
           <p class="tag">STEM.org accredited, Best In STEM™ top 5%</p>
-          <p>Coding, robotics, engineering and science courses for K-12.</p>
+          <p class="desc">Coding, robotics, engineering and science courses for <span class="nowrap">K-12</span>.</p>
           <p class="nums">12,000+ learners, 50+ courses, 98% satisfaction</p>
         </div>
-        <div data-reveal style="--d:.2s">
+        <div class="card" data-reveal style="--d:.16s">
           <h3>Free courses</h3>
           <p class="tag">For qualifying families</p>
-          <p>AI and machine learning, web and app development, game development, cybersecurity, robotics and IoT, and CAD and 3D design.</p>
+          <p class="desc">AI and machine learning, web and app development, game development, cybersecurity, robotics and IoT, and CAD and 3D design.</p>
         </div>
       </div>
     </div>
@@ -484,12 +582,11 @@
 
   <!-- Company -->
   <section class="section" id="company" aria-labelledby="co-h">
-    <div class="wrap">
-      <div class="head" data-reveal>
-        <h2 id="co-h">Company</h2>
-        <p class="lead">We remove barriers in technology through AI automation: simple solutions to complex problems.</p>
+    <div class="wrap company">
+      <div data-reveal>
+        <h2 id="co-h" class="statement">Company. <span>We remove barriers in technology through AI automation: simple solutions to complex problems.</span></h2>
       </div>
-      <dl class="facts" data-reveal>
+      <dl class="facts" data-reveal style="--d:.08s">
         <div><dt>Founded</dt><dd>2011, Chicago, Illinois</dd></div>
         <div><dt>AI and machine learning</dt><dd>A dedicated practice since 2019</dd></div>
         <div><dt>Compliance experience</dt><dd>FERPA, SOC 2, and Illinois TRS, IMRF, SOPPA and BIPA</dd></div>
@@ -502,76 +599,118 @@
 
   <!-- Contact -->
   <section class="section contact" id="contact" aria-labelledby="ct-h">
-    <div class="wrap contact-grid">
-      <div data-reveal>
-        <h2 id="ct-h">Start a project</h2>
-        <p class="lead">Describe the problem and the result you’re after. We usually reply within 48 hours with a proposed scope and timeline.</p>
-        <dl class="reach">
-          <div><dt>Email</dt><dd><a href="mailto:hr@apsdatatechnologies.com">hr@apsdatatechnologies.com</a></dd></div>
-          <div><dt>Phone</dt><dd><a href="tel:+13125604654">312-560-4654</a></dd></div>
-          <div><dt>Office</dt><dd>Chicago, Illinois</dd></div>
-        </dl>
+    <div class="wrap">
+      <div class="cta-band" data-reveal>
+        <div class="cta-copy">
+          <h2 id="ct-h">Tell us what you want to change.</h2>
+          <p>Describe the problem and the result you’re after. We usually reply within 48 hours with a proposed scope and timeline.</p>
+          <dl class="reach">
+            <div><dt>Email</dt><dd><a href="mailto:hr@apsdatatechnologies.com">hr@apsdatatechnologies.com</a></dd></div>
+            <div><dt>Phone</dt><dd><a href="tel:+13125604654">312-560-4654</a></dd></div>
+            <div><dt>Office</dt><dd>Chicago, Illinois</dd></div>
+          </dl>
+        </div>
+        <form id="contact-form" novalidate>
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name">
+            <span class="err" id="e-name">Enter your name.</span>
+          </div>
+          <div class="field">
+            <label for="f-email">Work email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+            <span class="err" id="e-email">Enter an email address, like name@district.org.</span>
+          </div>
+          <div class="field">
+            <label for="f-org">Organization <span class="opt">(optional)</span></label>
+            <input id="f-org" name="organization" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="f-type">Type of organization</label>
+            <select id="f-type" name="type">
+              <option>School district</option>
+              <option>City or county</option>
+              <option>College or university</option>
+              <option>Company</option>
+              <option>Non-profit</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field wide">
+            <label for="f-msg">What do you want to change?</label>
+            <textarea id="f-msg" name="message" required aria-describedby="h-msg e-msg"></textarea>
+            <span class="hint" id="h-msg">For example: “Cut permit turnaround from three weeks to one.”</span>
+            <span class="err" id="e-msg">Tell us a little about the project.</span>
+          </div>
+          <div class="form-foot">
+            <button class="btn btn-light" type="submit">Send inquiry</button>
+            <span class="status" id="form-status" role="status" aria-live="polite"></span>
+          </div>
+        </form>
       </div>
-      <form id="contact-form" novalidate data-reveal style="--d:.12s">
-        <div class="field">
-          <label for="f-name">Your name</label>
-          <input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name">
-          <span class="err" id="e-name">Enter your name.</span>
-        </div>
-        <div class="field">
-          <label for="f-email">Work email</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
-          <span class="err" id="e-email">Enter an email address, like name@district.org.</span>
-        </div>
-        <div class="field">
-          <label for="f-org">Organization <span class="opt">(optional)</span></label>
-          <input id="f-org" name="organization" autocomplete="organization">
-        </div>
-        <div class="field">
-          <label for="f-type">Type of organization</label>
-          <select id="f-type" name="type">
-            <option>School district</option>
-            <option>City or county</option>
-            <option>College or university</option>
-            <option>Company</option>
-            <option>Non-profit</option>
-            <option>Other</option>
-          </select>
-        </div>
-        <div class="field wide">
-          <label for="f-msg">What do you want to change?</label>
-          <textarea id="f-msg" name="message" required aria-describedby="h-msg e-msg"></textarea>
-          <span class="hint" id="h-msg">For example: “Cut permit turnaround from three weeks to one.”</span>
-          <span class="err" id="e-msg">Tell us a little about the project.</span>
-        </div>
-        <div class="form-foot">
-          <button class="btn btn-primary" type="submit">Send inquiry</button>
-          <span class="status" id="form-status" role="status" aria-live="polite"></span>
-        </div>
-      </form>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 APS Data Technologies LLC, Chicago, Illinois</span>
-    <nav aria-label="Footer">
-      <a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#community">Community</a><a href="#contact">Contact</a>
-    </nav>
+    <div class="foot-grid">
+      <div class="about">
+        <a class="logo" href="#top" aria-label="APS Data Technologies, back to top">
+          <span class="logo-mark"><img src="https://www.apsdatatechnologies.com/logo.png" alt="" width="34" height="35" loading="lazy"></span>
+          <span class="wordmark"><b>APS DATA</b><span>TECHNOLOGIES</span></span>
+        </a>
+        <p>Operations software and AI for public institutions and enterprise. Chicago, Illinois.</p>
+      </div>
+      <nav aria-labelledby="fw-h"><h2 id="fw-h">Work</h2><ul><li><a href="https://www.k12erp.com" target="_blank" rel="noopener">K12 ERP</a></li><li><a href="https://www.campususaedu.com" target="_blank" rel="noopener">Campus USA</a></li><li><a href="#aurora-h">Destination Aurora</a></li></ul></nav>
+      <nav aria-labelledby="fc-h"><h2 id="fc-h">Company</h2><ul><li><a href="#capabilities">Capabilities</a></li><li><a href="#process">Process</a></li><li><a href="#community">Community</a></li><li><a href="#company">About</a></li></ul></nav>
+      <div><h2>Contact</h2><ul><li><a href="mailto:hr@apsdatatechnologies.com">hr@apsdatatechnologies.com</a></li><li><a href="tel:+13125604654">312-560-4654</a></li><li><a href="#contact">Start a project</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 APS Data Technologies LLC</span><span>FERPA and SOC 2 experience</span></div>
   </div>
 </footer>
 
 <script>
+  // Header surface after scrolling
+  const header = document.getElementById('site-header');
+  const onScrollHeader = () => header.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScrollHeader, { passive: true }); onScrollHeader();
+
   // Mobile menu
   const toggle = document.getElementById('menu-toggle');
   const nav = document.getElementById('nav');
   const setMenu = open => { nav.classList.toggle('open', open); toggle.setAttribute('aria-expanded', open); toggle.textContent = open ? 'Close' : 'Menu'; };
   toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
   nav.addEventListener('click', e => { if (e.target.tagName === 'A') setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); toggle.focus(); } });
 
-  // Scroll reveals, timeline draw and number count-up
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Product frame starts tilted back and flattens as you scroll into it
+  const frame = document.getElementById('frame');
+  if (!still) {
+    let ticking = false;
+    const tilt = () => {
+      const r = frame.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, 1 - (r.top - innerHeight * 0.25) / (innerHeight * 0.6)));
+      frame.style.setProperty('--tilt', (14 * (1 - p)).toFixed(2) + 'deg');
+      frame.style.setProperty('--zoom', (0.94 + 0.06 * p).toFixed(3));
+      ticking = false;
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(tilt); } }, { passive: true });
+    addEventListener('resize', tilt); tilt();
+  }
+
+  // Pointer spotlight on cards
+  document.querySelectorAll('.card, .caps li').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // Scroll reveals and number count-up
   const countUp = el => {
     const m = el.textContent.trim().match(/^([^\d]*)([\d,]*\.?\d+)(.*)$/);
     if (!m || still) return;
@@ -584,11 +723,10 @@
       return pre + (commas ? Number(s).toLocaleString('en-US', { minimumFractionDigits: decimals }) : s) + post;
     };
     const start = performance.now(), dur = 1400;
-    el.style.fontVariantNumeric = 'tabular-nums';
     const tick = now => {
       const t = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - t, 3);
       el.textContent = fmt(target * e);
-      if (t < 1) requestAnimationFrame(tick); else { el.textContent = fmt(target); el.style.fontVariantNumeric = ''; }
+      if (t < 1) requestAnimationFrame(tick); else el.textContent = fmt(target);
     };
     el.textContent = fmt(0);
     requestAnimationFrame(tick);
@@ -600,10 +738,9 @@
         if (!en.isIntersecting) return;
         en.target.classList.add('in');
         en.target.querySelectorAll('[data-count]').forEach(countUp);
-        if (en.target.matches('[data-count]')) countUp(en.target);
         io.unobserve(en.target);
       });
-    }, { threshold: 0.18, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
     targets.forEach(t => io.observe(t));
   } else {
     targets.forEach(t => t.classList.add('in'));
