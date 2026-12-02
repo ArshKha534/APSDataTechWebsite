@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APS Data Technologies | AI automation and intelligent software</title>
+<meta name="description" content="Since 2011, APS Data Technologies has built the software that runs cities, school districts, universities and enterprises. AI/ML since 2019.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #050507;
+    --raise: #0D0E13;
+    --line: #1D1F27;
+    --line-strong: #2A2D38;
+    --text: #EDEEF2;
+    --muted: #9BA0AE;
+    --faint: #6B7080;
+    --blue: #2E90FA;
+    --blue-soft: #8CC2FF;
+
+    --serif: "Instrument Serif", ui-serif, Georgia, serif;
+    --sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+    --wrap: 1240px;
+    --gutter: clamp(20px, 4vw, 48px);
+    --section: clamp(88px, 11vw, 152px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text);
+    font: 400 17px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  p { margin: 0; }
+  h1, h2, h3 { margin: 0; font-weight: 400; }
+  ul { margin: 0; padding: 0; list-style: none; }
+
+  :focus-visible { outline: 2px solid var(--blue-soft); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+
+  /* ---------- Type ---------- */
+  .display {
+    font-family: var(--serif);
+    font-size: clamp(3.1rem, 7.6vw, 7.25rem);
+    line-height: 0.96;
+    letter-spacing: -0.015em;
+  }
+  .h2 {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 4.6vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    max-width: 18ch;
+  }
+  .h3 { font-family: var(--serif); font-size: 1.75rem; line-height: 1.15; }
+  .lede { font-size: clamp(1.06rem, 1.4vw, 1.22rem); color: var(--muted); max-width: 56ch; }
+  .small { font-size: 0.9rem; color: var(--muted); }
+  .kicker { font-size: 0.9rem; font-weight: 600; color: var(--blue-soft); }
+  .num { font-family: var(--serif); font-variant-numeric: lining-nums tabular-nums; line-height: 1; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    height: 48px; padding: 0 22px; border-radius: 999px;
+    font: 600 0.95rem/1 var(--sans); text-decoration: none; cursor: pointer;
+    border: 1px solid transparent; transition: background-color .2s, border-color .2s, color .2s;
+  }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-primary:hover { background: #4AA0FF; }
+  .btn-ghost { border-color: var(--line-strong); color: var(--text); background: transparent; }
+  .btn-ghost:hover { border-color: var(--muted); }
+  .btn-sm { height: 40px; padding: 0 18px; font-size: 0.9rem; }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    transition: background-color .3s, border-color .3s;
+    border-bottom: 1px solid transparent;
+  }
+  .nav.is-scrolled { background: rgba(5,5,7,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand img { height: 40px; width: auto; }
+  .brand span { font-weight: 700; font-size: 0.98rem; letter-spacing: -0.01em; }
+  .nav-links { display: flex; gap: 36px; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.95rem; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links .menu-only { display: none; }
+  .menu-btn { display: none; background: none; border: 0; color: var(--text); padding: 8px; cursor: pointer; }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; padding: 172px 0 0; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -20% -10% auto auto; width: 70vw; height: 70vw; max-width: 980px; max-height: 980px;
+    background: radial-gradient(closest-side, rgba(46,144,250,.16), rgba(46,144,250,0) 70%);
+    pointer-events: none;
+  }
+  .hero .since { display: block; margin-bottom: 28px; }
+  .hero h1 { max-width: none; }
+  .hero h1 .line { display: block; }
+  .hero h1 em { font-style: italic; }
+  .hero .lede { margin-top: 32px; }
+  .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+
+  .proof {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    margin-top: clamp(72px, 9vw, 120px);
+    border-top: 1px solid var(--line);
+  }
+  .proof a {
+    display: block; padding: 32px 32px 36px 0; text-decoration: none;
+    border-right: 1px solid var(--line);
+  }
+  .proof a + a { padding-left: 32px; }
+  .proof a:last-child { border-right: 0; }
+  .proof .num { font-size: clamp(2.8rem, 4.4vw, 3.8rem); display: block; transition: color .2s; }
+  .proof a:hover .num { color: var(--blue-soft); }
+  .proof p { margin-top: 12px; }
+  .proof .client { display: block; margin-top: 4px; color: var(--faint); font-size: 0.85rem; }
+
+  .sectors {
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    padding: 22px 0; color: var(--faint); font-size: 0.95rem;
+  }
+  .sectors .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; }
+  .sectors strong { color: var(--muted); font-weight: 600; margin-right: 4px; }
+
+  /* ---------- Sections ---------- */
+  section { padding: var(--section) 0 0; }
+  .section-head { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: end; margin-bottom: clamp(48px, 6vw, 80px); }
+  .section-head .kicker { display: block; margin-bottom: 20px; }
+
+  /* ---------- Credentials ---------- */
+  .creds { display: grid; grid-template-columns: repeat(5, 1fr); border-left: 1px solid var(--line); }
+  .creds li { padding: 4px 24px; border-right: 1px solid var(--line); }
+  .creds b { display: block; font-weight: 600; font-size: 0.98rem; }
+  .creds span { display: block; margin-top: 6px; color: var(--muted); font-size: 0.85rem; line-height: 1.45; }
+
+  /* ---------- Work ---------- */
+  .case {
+    display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.5fr) minmax(0, 1.15fr);
+    gap: 48px; padding: 48px 0; border-top: 1px solid var(--line);
+  }
+  .case:last-child { border-bottom: 1px solid var(--line); }
+  .case .metric .num { font-size: clamp(3.4rem, 5.6vw, 5rem); display: block; }
+  .case .metric p { margin-top: 12px; max-width: 22ch; color: var(--muted); font-size: 0.95rem; }
+  .case .kicker { display: block; margin-bottom: 10px; }
+  .case .h3 a { text-decoration: none; }
+  .case .h3 a:hover { color: var(--blue-soft); }
+  .case .who { color: var(--faint); font-size: 0.9rem; margin-top: 4px; }
+  .case .what { margin-top: 18px; color: var(--muted); max-width: 46ch; }
+  .case .caps { font-size: 0.92rem; color: var(--muted); }
+  .case .caps li { padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .case .caps li:first-child { padding-top: 0; }
+  .case .caps li:last-child { border-bottom: 0; }
+  .case .more { display: flex; gap: 28px; margin-top: 28px; }
+  .case .more .num { font-size: 1.9rem; display: block; color: var(--text); }
+  .case .more span:not(.num) { display: block; font-size: 0.82rem; color: var(--faint); margin-top: 6px; max-width: 16ch; line-height: 1.4; }
+
+  /* ---------- Solutions ---------- */
+  .practice { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 48px; row-gap: 56px; }
+  .practice li { border-top: 1px solid var(--line-strong); padding-top: 24px; }
+  .practice svg { width: 26px; height: 26px; color: var(--blue-soft); margin-bottom: 20px; }
+  .practice h3 { font-size: 1.12rem; font-weight: 600; letter-spacing: -0.005em; }
+  .practice p { margin-top: 10px; color: var(--muted); font-size: 0.97rem; }
+
+  /* ---------- Approach ---------- */
+  .approach { background: var(--raise); margin-top: var(--section); padding: var(--section) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; position: relative; counter-reset: phase; }
+  .phases::before { content: ""; position: absolute; top: 19px; left: 20px; right: 0; height: 1px; background: linear-gradient(90deg, var(--blue) 0%, var(--line-strong) 100%); }
+  .phases > li { position: relative; counter-increment: phase; }
+  .phases > li::before {
+    content: counter(phase); display: grid; place-items: center;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--raise); border: 1px solid var(--blue); color: var(--blue-soft);
+    font: 600 0.95rem/1 var(--sans); position: relative;
+  }
+  .phases h3 { font-family: var(--serif); font-size: 2rem; margin-top: 28px; }
+  .phases p { margin-top: 12px; color: var(--muted); font-size: 0.97rem; }
+  .phases .gets { margin-top: 20px; font-size: 0.88rem; color: var(--text); }
+  .phases .gets b { display: block; color: var(--faint); font-weight: 500; margin-bottom: 6px; }
+  .phases .gets li + li { margin-top: 2px; }
+  .approach-note { margin-top: 56px; color: var(--muted); font-size: 0.95rem; }
+  .approach-note strong { color: var(--text); font-weight: 600; }
+
+  /* ---------- Impact ---------- */
+  .impact-stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .impact-stats div { padding: 36px 28px 36px 0; }
+  .impact-stats div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+  .impact-stats .num { font-size: clamp(2.6rem, 4vw, 3.5rem); display: block; }
+  .impact-stats p { margin-top: 10px; color: var(--muted); font-size: 0.93rem; max-width: 20ch; }
+
+  .partners { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 72px; }
+  .partners .kicker { display: block; margin-bottom: 10px; }
+  .partners p { margin-top: 14px; color: var(--muted); max-width: 48ch; }
+  .partners .figs { display: flex; gap: 36px; margin-top: 24px; font-size: 0.88rem; color: var(--faint); }
+  .partners .figs b { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.9rem; color: var(--text); line-height: 1; margin-bottom: 6px; }
+
+  .programs { margin-top: 72px; display: grid; grid-template-columns: 0.9fr 2fr; gap: 48px; border-top: 1px solid var(--line); padding-top: 40px; }
+  .programs h3 { font-size: 1.12rem; font-weight: 600; }
+  .programs ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 32px; }
+  .programs li b { display: block; font-weight: 600; font-size: 0.98rem; }
+  .programs li span { color: var(--muted); font-size: 0.9rem; }
+
+  .mix { margin-top: 56px; display: grid; grid-template-columns: 0.9fr 2fr; gap: 48px; border-top: 1px solid var(--line); padding-top: 40px; }
+  .mix h3 { font-size: 1.12rem; font-weight: 600; }
+  .bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; gap: 2px; }
+  .bar i { display: block; height: 100%; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 18px; font-size: 0.9rem; color: var(--muted); }
+  .legend li { display: flex; align-items: center; gap: 8px; }
+  .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .legend b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* ---------- Services ---------- */
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 48px; }
+  .services li { padding: 28px 0; border-top: 1px solid var(--line); }
+  .services h3 { font-size: 1.05rem; font-weight: 600; }
+  .services p { margin-top: 8px; color: var(--muted); font-size: 0.95rem; }
+  .services a { color: var(--blue-soft); font-weight: 600; font-size: 0.92rem; text-decoration: none; display: inline-block; margin-top: 12px; }
+  .services a:hover { text-decoration: underline; }
+
+  /* ---------- Principles ---------- */
+  .principles { display: grid; grid-template-columns: 0.9fr 2fr; gap: 64px; }
+  .principles .mission { font-family: var(--serif); font-size: clamp(1.7rem, 2.6vw, 2.25rem); line-height: 1.2; }
+  .principles ul { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 48px; }
+  .principles h3 { font-size: 1.05rem; font-weight: 600; }
+  .principles p { margin-top: 8px; color: var(--muted); font-size: 0.95rem; }
+
+  /* ---------- Contact ---------- */
+  .contact { padding-bottom: var(--section); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(48px, 7vw, 112px); }
+  .contact .lede { margin-top: 28px; }
+  .details { margin-top: 48px; display: grid; gap: 22px; }
+  .details dt { color: var(--faint); font-size: 0.85rem; }
+  .details dd { margin: 4px 0 0; font-size: 1.02rem; }
+  .details a { text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+  .details a:hover { border-color: var(--blue-soft); }
+
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 20px; align-content: start; }
+  .field { display: grid; gap: 8px; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-size: 0.9rem; font-weight: 500; }
+  label .opt { color: var(--faint); font-weight: 400; }
+  input, textarea {
+    width: 100%; font: 400 1rem/1.5 var(--sans); color: var(--text);
+    background: var(--raise); border: 1px solid var(--line-strong); border-radius: 10px;
+    padding: 13px 14px; transition: border-color .2s, box-shadow .2s;
+  }
+  textarea { min-height: 140px; resize: vertical; }
+  input::placeholder, textarea::placeholder { color: var(--faint); }
+  input:focus, textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(46,144,250,.22); }
+  .field.invalid input, .field.invalid textarea { border-color: #F97066; }
+  .err { color: #FDA29B; font-size: 0.85rem; display: none; }
+  .field.invalid .err { display: block; }
+  .form-foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 4px; }
+  .form-status { font-size: 0.92rem; color: var(--blue-soft); }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0 44px; color: var(--faint); font-size: 0.88rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: center; }
+  footer nav { display: flex; gap: 24px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--text); }
+
+  /* ---------- Load moment ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero .line, .hero .since, .hero .lede, .hero .ctas { opacity: 0; transform: translateY(18px); animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
+    .hero .since { animation-delay: .05s; }
+    .hero .line:nth-child(1) { animation-delay: .12s; }
+    .hero .line:nth-child(2) { animation-delay: .22s; }
+    .hero .line:nth-child(3) { animation-delay: .32s; }
+    .hero .lede { animation-delay: .5s; }
+    .hero .ctas { animation-delay: .6s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1080px) {
+    .creds { grid-template-columns: repeat(3, 1fr); row-gap: 28px; }
+    .case { grid-template-columns: 1fr 1.4fr; }
+    .case .caps { grid-column: 2; }
+    .practice { grid-template-columns: repeat(2, 1fr); }
+    .phases { grid-template-columns: repeat(2, 1fr); row-gap: 56px; }
+    .phases::before { display: none; }
+    .programs, .mix, .principles { grid-template-columns: 1fr; gap: 28px; }
+  }
+  @media (max-width: 820px) {
+    .nav-links { display: none; position: absolute; top: 76px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--ink); border-bottom: 1px solid var(--line); padding: 8px var(--gutter) 20px; }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 14px 0; font-size: 1.05rem; border-bottom: 1px solid var(--line); }
+    .menu-btn { display: block; }
+    .nav-links .menu-only { display: block; color: var(--blue-soft); border-bottom: 0; }
+    .nav .btn { display: none; }
+    .hero { padding-top: 132px; }
+    .proof { grid-template-columns: 1fr; }
+    .proof a, .proof a + a { padding: 24px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+    .section-head { grid-template-columns: 1fr; gap: 20px; }
+    .creds { grid-template-columns: 1fr 1fr; }
+    .case { grid-template-columns: 1fr; gap: 24px; padding: 40px 0; }
+    .case .caps { grid-column: auto; }
+    .impact-stats { grid-template-columns: 1fr 1fr; }
+    .impact-stats div, .impact-stats div + div { padding: 28px 16px 28px 0; border-left: 0; }
+    .impact-stats div:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line); }
+    .impact-stats div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .partners { grid-template-columns: 1fr; gap: 48px; }
+    .programs ul, .services, .principles ul { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .creds, .practice, .phases, .programs ul, .services, .principles ul { grid-template-columns: 1fr; }
+    form { grid-template-columns: 1fr; }
+    .case .more { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="APS Data Technologies, back to top">
+      <img src="https://www.apsdatatechnologies.com/logo.png" alt="" width="40" height="40">
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#approach">Approach</a>
+      <a href="#impact">Impact</a>
+      <a href="#contact" class="menu-only">Start a project</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#contact">Start a project</a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap">
+      <span class="since kicker">Software for public institutions and enterprise, since 2011</span>
+      <h1 class="display">
+        <span class="line">We build the systems</span>
+        <span class="line">that run modern</span>
+        <span class="line"><em>institutions.</em></span>
+      </h1>
+      <p class="lede">Cities, school districts, universities and enterprises run on software we design and ship. We've built AI/ML into it since 2019, turning complex operations into clean, intelligent tools.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#contact">Start a project</a>
+        <a class="btn btn-ghost" href="#work">See our work</a>
+      </div>
+
+      <div class="proof" aria-label="Recent outcomes">
+        <a href="#case-k12">
+          <span class="num">$2.5M</span>
+          <p>average yearly savings per school district</p>
+          <span class="client">K12 ERP</span>
+        </a>
+        <a href="#case-aurora">
+          <span class="num">60%</span>
+          <p>faster permit processing for a city government</p>
+          <span class="client">Town of Aurora, IL</span>
+        </a>
+        <a href="#case-construction">
+          <span class="num">45%</span>
+          <p>fewer project delays for builders</p>
+          <span class="client">Construction Intelligence</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="sectors">
+    <div class="wrap">
+      <strong>We work with</strong>
+      <span>K-12 districts</span><span>Municipalities</span><span>Universities</span><span>Enterprises</span><span>Non-profits</span><span>Hospitality groups</span><span>Construction firms</span>
+    </div>
+  </div>
+
+  <!-- Credentials -->
+  <section aria-labelledby="creds-title" style="padding-top: 56px;">
+    <div class="wrap">
+      <h2 id="creds-title" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Credentials</h2>
+      <ul class="creds">
+        <li><b>Illinois-compliant</b><span>TRS, IMRF, SOPPA and BIPA, built into K12 ERP</span></li>
+        <li><b>Municipal partner</b><span>Town of Aurora, IL, for Destination Aurora</span></li>
+        <li><b>Best In STEM™, top 5% worldwide</b><span>STEM.org, for Ready Set STEM</span></li>
+        <li><b>Accredited™ dual trustmark</b><span>STEM.org, for Ready Set STEM</span></li>
+        <li><b>501(c)(3) sponsor</b><span>Main sponsor of APS Training Academy</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Selected work</span>
+          <h2 id="work-title" class="h2">Production systems, not concept slides.</h2>
+        </div>
+        <p class="lede">Platforms we've shipped for governments, schools, universities, builders, restaurants and corporate teams, each measured by what it changed.</p>
+      </div>
+
+      <div class="cases">
+        <article class="case" id="case-aurora">
+          <div class="metric"><span class="num">60%</span><p>faster permit processing</p></div>
+          <div>
+            <span class="kicker">GovTech and tourism</span>
+            <h3 class="h3">Destination Aurora</h3>
+            <p class="who">Town of Aurora, Illinois</p>
+            <p class="what">One digital front door for downtown Aurora, where residents and visitors find dining, events and parking, and apply for permits.</p>
+            <div class="more">
+              <div><span class="num">6</span><span>integrated city services</span></div>
+              <div><span class="num">100%</span><span>of tourism listings digital</span></div>
+            </div>
+          </div>
+          <ul class="caps" aria-label="What we built">
+            <li>Mobile guide to entertainment, dining and events</li>
+            <li>Smart parking and downtown directory</li>
+            <li>3D digital twin of the downtown</li>
+            <li>Citizen self-service and permits</li>
+          </ul>
+        </article>
+
+        <article class="case" id="case-k12">
+          <div class="metric"><span class="num">$2.5M</span><p>average yearly savings per district</p></div>
+          <div>
+            <span class="kicker">K-12 education</span>
+            <h3 class="h3"><a href="https://www.k12erp.com" target="_blank" rel="noopener">K12 ERP</a></h3>
+            <p class="who">k12erp.com</p>
+            <p class="what">The complete operations platform for school districts: finance, HR, payroll, student services and more, with AI throughout.</p>
+            <div class="more">
+              <div><span class="num">40%</span><span>less admin time</span></div>
+              <div><span class="num">85%</span><span>of processes automated</span></div>
+            </div>
+          </div>
+          <ul class="caps" aria-label="What we built">
+            <li>13 integrated modules, 150+ sub-modules</li>
+            <li>AI-assisted workflows in every module</li>
+            <li>Ready for Illinois rules: TRS, IMRF, SOPPA, BIPA</li>
+          </ul>
+        </article>
+
+        <article class="case" id="case-campus">
+          <div class="metric"><span class="num">40–60%</span><p>cost savings for partner universities</p></div>
+          <div>
+            <span class="kicker">Higher education and AI talent</span>
+            <h3 class="h3"><a href="https://www.campususaedu.com" target="_blank" rel="noopener">Campus USA</a></h3>
+            <p class="who">campususaedu.com</p>
+            <p class="what">A global AI talent network connecting universities, students and live industry projects.</p>
+            <div class="more">
+              <div><span class="num">20+</span><span>partner universities</span></div>
+              <div><span class="num">300</span><span>training modules</span></div>
+            </div>
+          </div>
+          <ul class="caps" aria-label="What we built">
+            <li>15 AI training tracks</li>
+            <li>11 live industry projects</li>
+            <li>Shared curriculum across partner campuses</li>
+          </ul>
+        </article>
+
+        <article class="case" id="case-construction">
+          <div class="metric"><span class="num">45%</span><p>fewer project delays</p></div>
+          <div>
+            <span class="kicker">Construction</span>
+            <h3 class="h3">Construction Intelligence</h3>
+            <p class="who">Enterprise engagement</p>
+            <p class="what">AI-powered project management that helps builders see problems before they hit the schedule.</p>
+          </div>
+          <ul class="caps" aria-label="What we built">
+            <li>AI project scheduling</li>
+            <li>Real-time resource tracking</li>
+            <li>Predictive equipment maintenance</li>
+            <li>Automated progress reports</li>
+          </ul>
+        </article>
+
+        <article class="case">
+          <div class="metric"><span class="num">35%</span><p>lower operating costs</p></div>
+          <div>
+            <span class="kicker">Hospitality</span>
+            <h3 class="h3">Smart Restaurant Ops</h3>
+            <p class="who">Enterprise engagement</p>
+            <p class="what">Food and beverage operations run end to end, from what to order to who's on shift.</p>
+          </div>
+          <ul class="caps" aria-label="What we built">
+            <li>Inventory and waste prediction</li>
+            <li>Menu optimization</li>
+            <li>Automated staff scheduling</li>
+            <li>Guest preference analytics</li>
+          </ul>
+        </article>
+
+        <article class="case">
+          <div class="metric"><span class="num">3×</span><p>faster skill development</p></div>
+          <div>
+            <span class="kicker">Corporate learning</span>
+            <h3 class="h3">Corporate Learning</h3>
+            <p class="who">Enterprise engagement</p>
+            <p class="what">Learning paths that adapt to each employee, so teams close real skill gaps instead of clicking through courses.</p>
+          </div>
+          <ul class="caps" aria-label="What we built">
+            <li>Personalized learning paths</li>
+            <li>Skill gap analysis</li>
+            <li>Live virtual workshops</li>
+            <li>Automated certifications</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solutions -->
+  <section id="solutions" aria-labelledby="sol-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Solutions</span>
+          <h2 id="sol-title" class="h2">Six practice areas, one measure of success.</h2>
+        </div>
+        <p class="lede">We scope every engagement against return on investment, not hours. If we can't name the outcome, we don't start the work.</p>
+      </div>
+      <ul class="practice">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 3 3v6.5M15.5 18H9a3 3 0 0 1-3-3V8.5"/></svg>
+          <h3>AI automation platforms</h3>
+          <p>Workflow orchestration and human approval steps that plug into the ERP, CRM and RPA tools you already run.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <h3>Data analytics and AI insights</h3>
+          <p>Dashboards, KPI frameworks, forecasting and anomaly detection built on your operational data.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+          <h3>Custom AI/ML models</h3>
+          <p>Models trained on your data, taken from proof of concept to production on AWS, Azure or Google Cloud.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
+          <h3>Conversational AI</h3>
+          <p>Assistants for customer support, internal knowledge and request triage that remember context and take action.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+          <h3>Process automation</h3>
+          <p>End-to-end automation, from data capture to compliance, that cuts cycle times and manual errors.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a5 5 0 0 1-.6-9.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7Z"/></svg>
+          <h3>Cloud AI infrastructure</h3>
+          <p>Secure, cost-tuned ML infrastructure across clouds, built to meet FERPA and SOC 2 requirements.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section id="approach" class="approach" aria-labelledby="app-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">How we work</span>
+          <h2 id="app-title" class="h2">Four phases. Working software, never theater.</h2>
+        </div>
+        <p class="lede">A city, a district, a university or an enterprise: the operating model is the same, and you see progress every week.</p>
+      </div>
+      <ol class="phases" style="list-style:none;margin:0;padding:0;">
+        <li>
+          <h3>Discovery</h3>
+          <p>We learn your operations: the systems, the people, the constraints, and the outcomes your leadership cares about.</p>
+          <div class="gets"><b>You get</b><ul><li>Operations audit</li><li>ROI model</li><li>Feasibility memo</li></ul></div>
+        </li>
+        <li>
+          <h3>Design</h3>
+          <p>Architecture, data model and workflows, mapped against your compliance, security and integration realities.</p>
+          <div class="gets"><b>You get</b><ul><li>System diagrams</li><li>Data model</li><li>User flows</li></ul></div>
+        </li>
+        <li>
+          <h3>Build</h3>
+          <p>We ship in short cycles. You see working software early and often, with a demo every week.</p>
+          <div class="gets"><b>You get</b><ul><li>Working software</li><li>Weekly demos</li><li>CI/CD pipeline</li></ul></div>
+        </li>
+        <li>
+          <h3>Measure</h3>
+          <p>We instrument and report on the metrics that justified the project in the first place.</p>
+          <div class="gets"><b>You get</b><ul><li>Metrics dashboard</li><li>Adoption report</li><li>Ongoing optimization</li></ul></div>
+        </li>
+      </ol>
+      <p class="approach-note"><strong>Each phase runs 2–6 weeks,</strong> depending on scope. You can stop after any phase with everything delivered so far.</p>
+    </div>
+  </section>
+
+  <!-- Impact -->
+  <section id="impact" aria-labelledby="impact-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Social impact</span>
+          <h2 id="impact-title" class="h2">Our work funds free STEM education.</h2>
+        </div>
+        <p class="lede">With APS Training Academy and Ready Set STEM, we teach coding, robotics and AI to students in underserved communities, free to qualifying families.</p>
+      </div>
+
+      <div class="impact-stats">
+        <div><span class="num">14,800+</span><p>students served</p></div>
+        <div><span class="num">93%</span><p>from households below area median income</p></div>
+        <div><span class="num">49%</span><p>female and non-binary students</p></div>
+        <div><span class="num">53+</span><p>partner schools and programs</p></div>
+      </div>
+
+      <div class="partners">
+        <div>
+          <span class="kicker">501(c)(3) non-profit</span>
+          <h3 class="h3">APS Training Academy</h3>
+          <p>We're the main sponsor of this non-profit, which runs free STEAM programs in Aurora, Illinois and beyond.</p>
+          <div class="figs"><div><b>2,800+</b>students</div><div><b>28</b>programs</div></div>
+        </div>
+        <div>
+          <span class="kicker">Best In STEM™, top 5% worldwide</span>
+          <h3 class="h3">Ready Set STEM</h3>
+          <p>STEM.org-accredited coding, robotics, engineering and science courses for K-12, holding both the Best In STEM™ and Accredited™ trustmarks.</p>
+          <div class="figs"><div><b>12,000+</b>learners</div><div><b>50+</b>courses</div><div><b>98%</b>satisfaction</div></div>
+        </div>
+      </div>
+
+      <div class="programs">
+        <h3>Free programs</h3>
+        <ul>
+          <li><b>AI and machine learning</b><span>Next-generation AI for young learners</span></li>
+          <li><b>Web and app development</b><span>Software engineering from the ground up</span></li>
+          <li><b>Game development</b><span>Creative coding through interactive design</span></li>
+          <li><b>Cybersecurity</b><span>Preparation for critical security roles</span></li>
+          <li><b>Robotics and IoT</b><span>Hands-on hardware, sensors and firmware</span></li>
+          <li><b>CAD and design</b><span>3D modeling and digital design basics</span></li>
+        </ul>
+      </div>
+
+      <div class="mix">
+        <h3>Who our students are</h3>
+        <div>
+          <div class="bar" role="img" aria-label="Students by background: Latino 54%, Black or African American 14%, Multiracial 12%, White 11%, Asian 8%, Native 1%">
+            <i style="width:54%;background:#2E90FA"></i>
+            <i style="width:14%;background:#5FAAFC"></i>
+            <i style="width:12%;background:#8CC2FF"></i>
+            <i style="width:11%;background:#B9D9FF"></i>
+            <i style="width:8%;background:#5C6475"></i>
+            <i style="width:1%;background:#9BA0AE"></i>
+          </div>
+          <ul class="legend" aria-hidden="true">
+            <li><i style="background:#2E90FA"></i>Latino <b>54%</b></li>
+            <li><i style="background:#5FAAFC"></i>Black or African American <b>14%</b></li>
+            <li><i style="background:#8CC2FF"></i>Multiracial <b>12%</b></li>
+            <li><i style="background:#B9D9FF"></i>White <b>11%</b></li>
+            <li><i style="background:#5C6475"></i>Asian <b>8%</b></li>
+            <li><i style="background:#9BA0AE"></i>Native <b>1%</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" aria-labelledby="svc-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Beyond the platform</span>
+          <h2 id="svc-title" class="h2">More ways to work with us.</h2>
+        </div>
+        <p class="lede">Training, talent and research, because software alone doesn't change how an organization works.</p>
+      </div>
+      <ul class="services">
+        <li><h3>AI and tech training</h3><p>In-depth programs in AI, ML, cloud and modern development for enterprise teams.</p></li>
+        <li><h3>Talent placement</h3><p>Vetted AI professionals, ready to deploy, matched to teams that need them.</p></li>
+        <li><h3>Tech internships</h3><p>Real-world AI internships that launch the next generation of engineers.</p></li>
+        <li><h3>Strategic partnerships</h3><p>Co-build AI products, reach new markets and share the transformation.</p></li>
+        <li><h3>AI research</h3><p>Research and proofs of concept for emerging AI capabilities.</p></li>
+        <li><h3>APS Training Academy</h3><p>Free STEAM education in underserved communities, sponsored by us.</p><a href="#impact">Read about our impact</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Principles -->
+  <section aria-labelledby="pr-title">
+    <div class="wrap">
+      <div class="principles">
+        <div>
+          <span class="kicker" id="pr-title">Operating principles</span>
+          <p class="mission" style="margin-top:20px;">We remove barriers in technology through AI automation, finding simple answers to complex problems.</p>
+        </div>
+        <ul>
+          <li><h3>Integrity</h3><p>We do the right thing, always. Ethical AI and honest business practices are the foundation.</p></li>
+          <li><h3>Transparency</h3><p>Open communication in every engagement. You'll always know how our systems work.</p></li>
+          <li><h3>Innovation</h3><p>We take on hard problems and take smart risks to find what's possible.</p></li>
+          <li><h3>Pay it forward</h3><p>We invest in our community and future AI talent through education and opportunity.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact" aria-labelledby="ct-title">
+    <div class="wrap contact-grid">
+      <div>
+        <span class="kicker">Start a project</span>
+        <h2 id="ct-title" class="h2" style="margin-top:20px;">Let's build something that lasts.</h2>
+        <p class="lede">Tell us the outcome you want. We'll reply with a scope, a timeline and an honest opinion, usually within 48 hours.</p>
+        <dl class="details">
+          <div><dt>Email</dt><dd><a href="mailto:hr@apsdatatechnologies.com">hr@apsdatatechnologies.com</a></dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+13125604654">312-560-4654</a></dd></div>
+          <div><dt>Office</dt><dd>Chicago, Illinois</dd></div>
+        </dl>
+      </div>
+
+      <form id="contact-form" novalidate>
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" autocomplete="name" required>
+          <span class="err">Enter your name.</span>
+        </div>
+        <div class="field">
+          <label for="f-email">Work email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+          <span class="err">Enter an email address like name@organization.org.</span>
+        </div>
+        <div class="field full">
+          <label for="f-org">Organization <span class="opt">(optional)</span></label>
+          <input id="f-org" name="org" autocomplete="organization" placeholder="District, city, university or company">
+        </div>
+        <div class="field full">
+          <label for="f-msg">What outcome do you want?</label>
+          <textarea id="f-msg" name="message" required placeholder="For example: cut permit processing time in half before next budget cycle."></textarea>
+          <span class="err">Tell us a little about the project.</span>
+        </div>
+        <div class="form-foot">
+          <button class="btn btn-primary" type="submit">Send message</button>
+          <span class="form-status" id="form-status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 APS Data Technologies LLC. Building software since 2011, AI/ML since 2019.</span>
+    <nav aria-label="Footer">
+      <a href="#work">Work</a><a href="#solutions">Solutions</a><a href="#impact">Impact</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 12);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+  const menuBtn = document.getElementById('menu-btn');
+  const links = document.getElementById('nav-links');
+  menuBtn.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  links.addEventListener('click', e => { if (e.target.tagName === 'A') { links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
+
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('form-status');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let firstBad = null;
+    form.querySelectorAll('[required]').forEach(el => {
+      const ok = el.value.trim() && (el.type !== 'email' || /^\S+@\S+\.\S+$/.test(el.value));
+      el.closest('.field').classList.toggle('invalid', !ok);
+      el.setAttribute('aria-invalid', !ok);
+      if (!ok && !firstBad) firstBad = el;
+    });
+    if (firstBad) { firstBad.focus(); status.textContent = ''; return; }
+    // Design preview: hook this up to the real form endpoint.
+    status.textContent = 'Message sent. We’ll reply within 48 hours.';
+    form.reset();
+  });
+  form.addEventListener('input', e => {
+    const f = e.target.closest('.field');
+    if (f && f.classList.contains('invalid') && e.target.value.trim()) f.classList.remove('invalid');
+  });
+</script>
+</body>
+</html>
