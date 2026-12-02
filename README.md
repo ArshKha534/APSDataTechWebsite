@@ -1,6 +1,6 @@
 # APSDataTechWebsite
 
-A single-page redesign of the APS Data Technologies homepage: a light, navy-and-blue layout in Schibsted Grotesk, led by real client work (K12 ERP, Campus USA, Destination Aurora) and a plain company fact sheet.
+A single-page redesign of the APS Data Technologies homepage: styled from the company logo (cobalt #1B75BB and sky #26A9E0, Poppins type, circuit-trace motifs), led by real client work (K12 ERP, Campus USA, Destination Aurora) and a plain company fact sheet.
 
 ## Run it locally
 
