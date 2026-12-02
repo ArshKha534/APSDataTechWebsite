@@ -1,0 +1,14 @@
+{
+  "name": "aps-data-tech-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "check": "tsc --noEmit",
+    "serve": "python -m http.server 5178"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
