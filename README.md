@@ -1,6 +1,6 @@
 # APSDataTechWebsite
 
-A single-page redesign of the APS Data Technologies homepage: styled from the company logo (cobalt #1B75BB and sky #26A9E0, Poppins type, circuit-trace motifs), led by real client work (K12 ERP, Campus USA, Destination Aurora) and a plain company fact sheet.
+A single-page redesign of the APS Data Technologies homepage: a dark, square-edged layout in the logo's colors (cobalt #1B75BB, sky #26A9E0) and Poppins, with a drawn-in circuit-trace hero, scroll reveals, count-up figures and an animated project timeline. All motion is disabled for visitors who prefer reduced motion.
 
 ## Run it locally
 
